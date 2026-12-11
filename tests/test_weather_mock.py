@@ -1,10 +1,9 @@
 
-import os
 from weather.client import get_weather_temperature, LAT, LON, BASE_URL
 
 
-def test_get_weather_with_requests_mock(requests_mock):
-    os.environ["WEATHER_API_KEY"] = "FAKE"
+def test_get_weather_with_requests_mock(requests_mock, monkeypatch):
+    monkeypatch.setenv("WEATHER_API_KEY", "FAKE")
 
     expected_url = (
         f"{BASE_URL}"
