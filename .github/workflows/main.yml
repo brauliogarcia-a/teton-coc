@@ -60,25 +60,7 @@ jobs:
         index-files: |
           ["index.html", "index.htm"]
 
-    # Start the Django directory data service
-    - name: Start Django service
-      working-directory: directorydata_service
-      run: |
-        python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/django.log 2>&1 &
 
-    # Wait until the Django service is ready
-    - name: Wait for Django service
-      run: |
-        for i in {1..30}; do
-          if curl --fail --silent --max-time 2 http://127.0.0.1:8000/data/all > /dev/null; then
-            echo "Django service is ready."
-            exit 0
-          fi
-          sleep 1
-        done
-        echo "Django service failed to start."
-        cat /tmp/django.log
-        exit 1
 
     # Run all automated tests using GitHub Secrets
     - name: Run tests
