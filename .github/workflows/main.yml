@@ -60,7 +60,11 @@ jobs:
         index-files: |
           ["index.html", "index.htm"]
 
-
+    # Start the Django directory data service
+    - name: Start Django service
+      working-directory: directorydata_service
+      run: |
+        python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/django.log 2>&1 &
 
     # Run all automated tests using GitHub Secrets
     - name: Run tests
