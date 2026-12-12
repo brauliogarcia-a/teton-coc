@@ -72,6 +72,7 @@ jobs:
         WEATHER_API_KEY: ${{ secrets.WEATHER_API_KEY }}
         ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
       run: |
+        pytest -v tests/test_service_users.py tests/test_service_data.py
         pytest -v
 
   analyze:
